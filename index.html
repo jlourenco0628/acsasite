@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acsa Caetano da Silva | Psicóloga Clínica</title>
+    
+    <!-- Meta Tags para Compartilhamento -->
+    <meta property="og:title" content="Acsa Caetano | Psicóloga Clínica">
+    <meta property="og:description" content="Atendimento psicológico online e presencial. Agende a sua sessão e inicie o seu processo de autoconhecimento.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(36, 59, 83, 0.15)',
+                        'card': '0 8px 30px rgba(16, 42, 67, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #243b53;
+            -webkit-font-smoothing: antialiased;
+            transition: all 0.3s ease;
+        }
+
+        /* Alto Contraste */
+        body.high-contrast {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        body.high-contrast .bg-white { background-color: #1a1a1a !important; border-color: #ffff00 !important; }
+        body.high-contrast .text-brand-900, body.high-contrast .text-brand-800\/80, body.high-contrast p, body.high-contrast h1, body.high-contrast h2, body.high-contrast h3, body.high-contrast span { color: #ffffff !important; }
+        body.high-contrast .bg-brand-50, body.high-contrast .bg-brand-100 { background-color: #333 !important; }
+        body.high-contrast .text-brand-500, body.high-contrast .text-brand-400 { color: #ffff00 !important; }
+        body.high-contrast .bg-brand-700 { background-color: #ffff00 !important; color: #000 !important; }
+        body.high-contrast .shadow-card, body.high-contrast .shadow-soft { box-shadow: none !important; border: 1px solid #ffff00; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f0f4f8; }
+        ::-webkit-scrollbar-thumb { background: #bcccdc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #829ab1; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #102a43 0%, #486581 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blob-shape {
+            animation: morph 8s ease-in-out infinite;
+            background: linear-gradient(135deg, #d9e2ec 0%, #f0f4f8 100%);
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen pb-24">
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="bg-brand-900 text-white py-2 px-4 flex justify-between items-center text-xs font-medium z-50 sticky top-0">
+        <span class="opacity-80">Ferramentas de Acessibilidade:</span>
+        <div class="flex gap-4">
+            <button onclick="changeFontSize(-1)" class="hover:text-brand-200" aria-label="Diminuir tamanho da letra">A-</button>
+            <button onclick="changeFontSize(1)" class="hover:text-brand-200" aria-label="Aumentar tamanho da letra">A+</button>
+            <button onclick="toggleHighContrast()" class="hover:text-brand-200 flex items-center gap-1" aria-label="Ativar Alto Contraste">
+                <i data-lucide="moon" class="w-3 h-3"></i> Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Decoração -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-brand-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-brand-50 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+    </div>
+
+    <!-- Principal -->
+    <main class="max-w-xl mx-auto px-5 pt-10 pb-16" id="main-content">
+        
+        <header class="flex flex-col items-center text-center mb-10 reveal">
+            <div class="relative w-44 h-44 mb-6">
+                <div class="absolute inset-0 blob-shape -z-10 transform scale-110"></div>
+                <img src="acsa.jpeg" 
+                     alt="Acsa Caetano da Silva" 
+                     class="w-full h-full object-cover object-top rounded-[2rem] border-[4px] border-white shadow-card relative z-10 transition-transform duration-500 hover:scale-105">
+            </div>
+
+            <h1 class="font-serif text-3xl md:text-4xl font-semibold mb-3 text-gradient">Acsa Caetano</h1>
+            
+            <div class="flex items-center gap-2 text-brand-700 text-sm font-medium bg-brand-100/60 px-4 py-1.5 rounded-full border border-brand-200/50">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                CRP 02/28556
+            </div>
+        </header>
+
+        <section class="mb-14 reveal">
+            <a href="https://wa.me/5581989129991?text=Olá,%20Acsa!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20informações%20sobre%20as%20sessões." 
+               target="_blank"
+               aria-label="Agendar consulta via WhatsApp"
+               class="group relative flex items-center justify-center gap-3 w-full bg-brand-700 text-white p-4 rounded-2xl shadow-soft hover:bg-brand-800 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+                <div class="absolute inset-0 bg-white/10 w-full h-full transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"></div>
+                <i data-lucide="message-circle" class="w-6 h-6 relative z-10"></i>
+                <div class="text-left relative z-10">
+                    <span class="block font-semibold text-lg tracking-wide">Agendar Consulta</span>
+                    <span class="block text-xs text-brand-50 opacity-90 font-light">Terapia Online e Presencial</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="mb-14 reveal">
+            <h2 class="font-serif text-xl font-semibold text-brand-900 mb-5 ml-2">Como iniciar a terapia?</h2>
+            <div class="flex gap-4">
+                <div class="flex-1 bg-white p-4 rounded-2xl shadow-card border border-brand-50 text-center group hover:-translate-y-1 transition-transform">
+                    <span class="block w-8 h-8 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold mb-2 group-hover:bg-brand-600 group-hover:text-white transition-colors">1</span>
+                    <p class="text-xs text-brand-800/80 font-medium">Envie uma<br>mensagem</p>
+                </div>
+                <div class="flex-1 bg-white p-4 rounded-2xl shadow-card border border-brand-50 text-center group hover:-translate-y-1 transition-transform">
+                    <span class="block w-8 h-8 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold mb-2 group-hover:bg-brand-600 group-hover:text-white transition-colors">2</span>
+                    <p class="text-xs text-brand-800/80 font-medium">Agende o seu<br>horário</p>
+                </div>
+                <div class="flex-1 bg-white p-4 rounded-2xl shadow-card border border-brand-50 text-center group hover:-translate-y-1 transition-transform">
+                    <span class="block w-8 h-8 mx-auto bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold mb-2 group-hover:bg-brand-600 group-hover:text-white transition-colors">3</span>
+                    <p class="text-xs text-brand-800/80 font-medium">Inicie o seu<br>processo</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-14 glass-card p-7 rounded-3xl shadow-card reveal">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="p-2.5 bg-brand-100/50 rounded-xl text-brand-600">
+                    <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                </div>
+                <h2 class="font-serif text-2xl font-semibold text-brand-900">Sobre Mim</h2>
+            </div>
+            
+            <div class="space-y-4 text-brand-800/80 leading-relaxed text-[15px] font-light">
+                <p>
+                    Olá! Sou a Acsa, psicóloga dedicada a promover o bem-estar e o desenvolvimento humano. Ofereço um espaço de escuta ética, segura e acolhedora.
+                </p>
+                <p>
+                    Tenho <strong>três anos de experiência em Psicologia Clínica</strong> e <strong>dois anos em Psicologia Escolar</strong>, auxiliando no cuidado da saúde mental de jovens, adultos e no ambiente educacional.
+                </p>
+                <p>
+                    Sou pós-graduanda em <strong>Neuropsicologia</strong>. Possuo também especialização em Plantão Psicológico e atuo com a <strong>NR-01 (Gestão de Riscos Psicossociais)</strong> utilizando o Teste IARP.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-14 reveal">
+            <h2 class="font-serif text-2xl font-semibold text-brand-900 mb-6 ml-2">Minhas Especialidades</h2>
+            
+            <div class="flex flex-col gap-5">
+                <!-- Card 1: ACP -->
+                <div class="glass-card p-6 rounded-2xl shadow-card flex gap-4 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center text-brand-500">
+                        <i data-lucide="message-circle-heart" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Terapia ACP</h3>
+                        <p class="text-sm text-brand-800/80 leading-relaxed">
+                            A Abordagem Centrada na Pessoa (ACP) foca no seu potencial de crescimento, oferecendo um espaço seguro, empático e livre de julgamentos para se compreender melhor. Em vez de focar apenas em sintomas, a terapia valoriza as suas experiências e autonomia, guiando no processo de autodescoberta. O objetivo é fortalecer a sua autoconfiança e promover uma vida mais autêntica e alinhada com quem realmente é.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-2xl shadow-card flex gap-4 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center text-brand-500">
+                        <i data-lucide="brain" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Psicologia Clínica</h3>
+                        <p class="text-sm text-brand-800/80 leading-relaxed">Acompanhamento terapêutico focado no desenvolvimento pessoal, bem-estar emocional e tratamento da ansiedade.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-2xl shadow-card flex gap-4 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center text-brand-500">
+                        <i data-lucide="school" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Psicologia Escolar</h3>
+                        <p class="text-sm text-brand-800/80 leading-relaxed">Auxílio aos alunos, famílias e equipa pedagógica nas demandas socioemocionais no ambiente educacional.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: NR-01 -->
+                <div class="glass-card p-6 rounded-2xl shadow-card flex gap-4 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center text-brand-500">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Gestão de Riscos (NR-01)</h3>
+                        <p class="text-sm text-brand-800/80 leading-relaxed">Na psicologia clínica, a atuação com foco na NR-01 direciona-se ao atendimento individualizado do trabalhador impactado pelos fatores de risco do ambiente laboral. O trabalho terapêutico visa a prevenção e o tratamento de quadros como burnout, stress pós-traumático, assédio e ansiedade, promovendo a reestruturação emocional e o fortalecimento do indivíduo. Assim, une-se a escuta clínica especializada ao suporte das demandas psíquicas geradas pelas relações de trabalho.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dúvidas Frequentes -->
+        <section class="mb-14 reveal">
+            <h2 class="font-serif text-2xl font-semibold text-brand-900 mb-6 ml-2">Dúvidas Frequentes</h2>
+            
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl shadow-card p-5">
+                    <h3 class="flex items-center gap-2 font-medium text-brand-900 mb-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-brand-400"></i>
+                        Como funcionam as sessões?
+                    </h3>
+                    <p class="text-sm text-brand-800/80 font-light pl-6">
+                        As sessões duram em média 50 minutos e ocorrem semanalmente ou quinzenalmente. O espaço é seguro, sigiloso e focado totalmente em si.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-card p-5">
+                    <h3 class="flex items-center gap-2 font-medium text-brand-900 mb-2">
+                        <i data-lucide="laptop" class="w-4 h-4 text-brand-400"></i>
+                        Atende online?
+                    </h3>
+                    <p class="text-sm text-brand-800/80 font-light pl-6">
+                        Sim! Os atendimentos online são realizados por videochamada em plataformas seguras (Google Meet), com a mesma qualidade e eficácia do presencial.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-card p-5">
+                    <h3 class="flex items-center gap-2 font-medium text-brand-900 mb-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i>
+                        Atende por convénio/plano de saúde?
+                    </h3>
+                    <p class="text-sm text-brand-800/80 font-light pl-6">
+                        Os atendimentos são particulares, mas emito recibo para que possa solicitar o reembolso junto do seu plano de saúde, dependendo das regras do seu convénio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Redes Sociais -->
+        <section class="space-y-3 reveal">
+            <a href="https://instagram.com/psi.acsacaetano" target="_blank" aria-label="Acessar Instagram" class="flex items-center justify-between w-full glass-card p-5 rounded-2xl hover:border-brand-300 hover:shadow-card transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] p-2 rounded-lg text-white">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-medium text-brand-900">Acompanhe no Instagram</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-brand-300 group-hover:text-brand-600 transition-colors"></i>
+            </a>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="mt-16 text-center text-sm text-brand-800/50 pb-4 reveal">
+            <p class="font-serif italic mb-3">"Conheça todas as teorias, domine todas as técnicas, mas ao tocar uma alma humana, seja apenas outra alma humana."</p>
+            <p class="text-xs uppercase tracking-widest">— Carl Jung</p>
+        </footer>
+
+    </main>
+
+    <!-- Flutuantes -->
+    <a href="https://wa.me/5581989129991" target="_blank" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 z-40 animate-bounce" style="animation-duration: 3s;">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 fill-white stroke-none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <a href="https://instagram.com/psi.acsacaetano" target="_blank" aria-label="Acessar Instagram" class="fixed bottom-[104px] right-6 bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 z-40">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        let currentZoom = 100;
+        function changeFontSize(step) {
+            currentZoom += (step * 10);
+            if(currentZoom < 90) currentZoom = 90;
+            if(currentZoom > 140) currentZoom = 140;
+            document.getElementById('main-content').style.zoom = currentZoom + '%';
+        }
+
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+    </script>
+</body>
+</html>
